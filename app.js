@@ -62,112 +62,6 @@ const services = [
     ]
   ]
 ];
-const projects = [
-  [
-    "Балконы",
-    "Обшивка балкона",
-    "Остекление и наружная отделка на фасаде жилого дома.",
-    [
-      "balcony",
-      "balcony-front"
-    ]
-  ],
-  [
-    "Окна",
-    "Окна в коттедже",
-    "Тёмный профиль на фоне светлых стен из блоков.",
-    [
-      "cottage",
-      "cottage-front"
-    ]
-  ],
-  [
-    "Двери",
-    "Входная дверь",
-    "Дверь с боковыми секциями и вертикальными стеклянными вставками.",
-    [
-      "frontdoor"
-    ]
-  ],
-  [
-    "Балконы",
-    "Лоджия изнутри",
-    "Белые рамы и отделка панелями под окнами и на потолке.",
-    [
-      "loggia",
-      "loggia-inside",
-      "loggia-end"
-    ]
-  ],
-  [
-    "Окна",
-    "Окна в срубе",
-    "Два двустворчатых окна в стене из оцилиндрованного бревна.",
-    [
-      "loghouse"
-    ]
-  ],
-  [
-    "Другое",
-    "Перегородка в школе",
-    "Шестиметровая конструкция из алюминиевого профиля со стеклянным заполнением.",
-    [
-      "glass"
-    ]
-  ],
-  [
-    "Двери",
-    "Входная группа",
-    "Вход в здание из тёплого алюминиевого профиля.",
-    [
-      "entrance"
-    ]
-  ],
-  [
-    "Другое",
-    "Жалюзи в офисе",
-    "Вертикальные ламели в двух помещениях. Можно подобрать оттенок и плотность ткани.",
-    [
-      "blinds",
-      "blinds-cocoa"
-    ]
-  ],
-  [
-    "Окна",
-    "Остекление дома",
-    "Белый профиль REHAU Grazio и декоративная раскладка внутри стеклопакета.",
-    [
-      "window-winter",
-      "window-winter2"
-    ]
-  ],
-  [
-    "Другое",
-    "Матовая перегородка",
-    "Перегородка с дверью и матовым стеклом, которое скрывает помещение от посторонних глаз.",
-    [
-      "frost"
-    ]
-  ],
-  [
-    "Другое",
-    "Шкаф под окном",
-    "Две распашные створки для ниши под кухонным подоконником.",
-    [
-      "niche",
-      "niche-open"
-    ]
-  ],
-  [
-    "Другое",
-    "Варианты фурнитуры",
-    "Образцы ручек. Оттенок можно подобрать под цвет профиля и фурнитуры в комнате.",
-    [
-      "handles",
-      "handles2"
-    ]
-  ]
-];
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
@@ -378,32 +272,30 @@ function comparePhotos(){
 slider.addEventListener('input',comparePhotos);
 comparePhotos();
 const more=$('.more');
-const gallery=$('#gallery');
 const filters=$('.filters');
+const projects=all('#gallery .shot');
+const previewCount=4;
 let active='Все';
 let expanded=false;
 let photos=[];
 let current=0;
+projects.forEach(button=>{
+  button.setAttribute('aria-label','Смотреть фотографии. '+button.querySelector('span').textContent);
+  button.addEventListener('click',()=>{
+    renderPhoto(photos.indexOf(button.querySelector('img')));
+    show(viewer);
+  });
+});
 function renderProjects(){
-  const matching=projects.filter(p=>active==='Все'||p[0]===active);
-  const items=expanded?matching:matching.slice(0,4);
-  photos=matching.flatMap(([,name,description,images])=>images.map((img,index)=>({name,description,img,index})));
-  gallery.replaceChildren(...items.map(([,name,,images])=>{
-    const button=document.createElement('button');
-    button.className='shot';
-    button.setAttribute('aria-haspopup','dialog');
-    button.setAttribute('aria-label','Смотреть фотографии. '+name);
-    button.innerHTML='<img loading="lazy" alt="" src="assets/'+images[0]+'.webp"><span>'+name+'</span><svg class="icon" aria-hidden="true"><use href="#zoom"></use></svg>';
-    button.addEventListener('click',()=>{
-      renderPhoto(photos.findIndex(photo=>photo.img===images[0]));
-      show(viewer);
-    });
-    return button;
-  }));
-  more.hidden=matching.length<=4;
+  const matching=projects.filter(button=>active==='Все'||button.dataset.category===active);
+  const visible=new Set(expanded?matching:matching.slice(0,previewCount));
+  projects.forEach(button=>{button.hidden=!visible.has(button);});
+  photos=matching.flatMap(button=>[...button.querySelectorAll('img')]);
+  more.hidden=matching.length<=previewCount;
   more.setAttribute('aria-expanded',String(expanded));
   more.querySelector('span').textContent=expanded?'Свернуть':'Ещё работы';
   [...filters.children].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===active)));
+  return matching;
 }
 ['Все','Окна','Двери','Балконы','Другое'].forEach(category=>{
   const button=document.createElement('button');
@@ -418,21 +310,23 @@ function renderProjects(){
 });
 more.addEventListener('click',()=>{
   expanded=!expanded;
-  renderProjects();
+  const matching=renderProjects();
   if (!expanded) filters.scrollIntoView({block:'start'});
   else {
-    gallery.children[4]?.focus({preventScroll:true});
-    gallery.children[4]?.scrollIntoView({block:'nearest'});
+    const firstNew=matching[previewCount];
+    firstNew?.focus({preventScroll:true});
+    firstNew?.scrollIntoView({block:'nearest'});
   }
 });
 renderProjects();
 function renderPhoto(position){
   current=(position+photos.length)%photos.length;
   const photo=photos[current];
-  $('#large').src='assets/'+photo.img+'.webp';
-  $('#large').alt=photo.name+', фото '+(photo.index+1);
-  $('#caption').textContent=photo.name;
-  $('.caption p').textContent=photo.description;
+  const button=photo.closest('.shot');
+  $('#large').src=photo.src;
+  $('#large').alt=photo.alt;
+  $('#caption').textContent=button.querySelector('span').textContent;
+  $('.caption p').textContent=button.dataset.description;
   $('#position').textContent=(current+1)+' / '+photos.length;
 }
 $('.next').addEventListener('click',()=>renderPhoto(current+1));

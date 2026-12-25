@@ -1,6 +1,73 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://okna-ksk.ru/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/home-done.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/home-mount.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/balcony.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/balcony-front.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/cottage.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/cottage-front.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/frontdoor.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/loggia.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/loggia-inside.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/loggia-end.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/loghouse.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/glass.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/entrance.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/blinds.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/blinds-cocoa.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/window-winter.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/window-winter2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/frost.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/niche.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/niche-open.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/handles.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okna-ksk.ru/assets/handles2.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

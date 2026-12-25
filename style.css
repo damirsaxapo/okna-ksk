@@ -518,3 +518,8 @@ label{display:block;font-weight:650;font-size:.94rem;margin:14px 0 6px}
  html{scroll-behavior:auto}
  *,*:after,*:before{transition:none!important;animation:none!important}
 }
+.services{row-gap:clamp(24px,2.4vw,42px)}
+.services .tile+p{margin-top:12px;color:var(--grey);font-size:clamp(.9375rem,1.12vw,1.25rem);line-height:1.45;text-wrap:pretty;overflow-wrap:anywhere}
+@media(max-width:560px){
+ .services .tile+p{margin-top:9px;font-size:.875rem;line-height:1.4}
+}
